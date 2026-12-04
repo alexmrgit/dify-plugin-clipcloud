@@ -1,0 +1,54 @@
+identity:
+  name: get_image
+  author: alexmrgit
+  label:
+    en_US: "Get Image"
+    zh_Hans: "获取图片"
+description:
+  human:
+    en_US: "Waits for a generation started by Generate Image and returns the images. Free, starts nothing new."
+    zh_Hans: "等待由 Generate Image 发起的生成任务并返回图片。免费，不会发起新的生成。"
+  llm: >-
+    Waits for a ClipCloud generation by its creation_id and returns the images as files. Checking is free and
+    starts nothing new. Call it again while the status is in_progress or error (give up after about 30 minutes).
+parameters:
+  - name: creation_id
+    type: string
+    required: true
+    label:
+      en_US: "Creation ID"
+      zh_Hans: "Creation ID"
+    human_description:
+      en_US: "The creation_id returned by Generate Image."
+      zh_Hans: "Generate Image 返回的 creation_id。"
+    llm_description: The creation_id returned by generate_image, exactly as given.
+    form: llm
+  - name: wait_seconds
+    type: number
+    required: false
+    default: 240
+    min: 0
+    max: 240
+    label:
+      en_US: "Wait (seconds)"
+      zh_Hans: "等待时间（秒）"
+    human_description:
+      en_US: "How long this call waits for the images (default 240, at most 240). If they are not ready by then, it returns the creation_id and status in_progress; then use Get Image."
+      zh_Hans: "本次调用等待图片的时间（默认 240 秒，最多 240 秒）。超时未完成时返回 creation_id 和状态 in_progress，之后请使用 Get Image。"
+    llm_description: Leave empty to use the default.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: succeeded, in_progress (still running, use Get Image), failed (no image, nothing billed) or error (could not finish waiting; the generation may still finish, use Get Image)
+    creation_id:
+      type: string
+      description: id of the generation, for Get Image
+    message:
+      type: string
+      description: cost, filter notes, or the reason of a failure
+extra:
+  python:
+    source: tools/get_image.py

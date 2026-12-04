@@ -1,0 +1,17 @@
+identity:
+  name: check_balance
+  author: alexmrgit
+  label:
+    en_US: "Check Balance"
+    zh_Hans: "查询余额"
+description:
+  human:
+    en_US: "ClipCloud key: paid balance and free images left today. Apify: usage this month. api.market: see its dashboard."
+    zh_Hans: "ClipCloud 密钥：付费余额和今日剩余免费图片。Apify：本月用量。api.market：请查看其控制台。"
+  llm: >-
+    Shows the balance. With a ClipCloud key: credits, dollars and free images left today. With an Apify token:
+    usage this month. On api.market it points to the api.market dashboard. Free.
+parameters: []
+extra:
+  python:
+    source: tools/check_balance.py

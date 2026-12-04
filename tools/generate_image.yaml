@@ -1,0 +1,202 @@
+identity:
+  name: generate_image
+  author: alexmrgit
+  label:
+    en_US: "Generate Image"
+    zh_Hans: "生成图片"
+description:
+  human:
+    en_US: "Makes images from a text prompt in one of 35 styles and returns them as files. Slow styles may return a creation_id for Get Image."
+    zh_Hans: "根据文字描述，用 35 种风格之一生成图片，并以文件形式返回。较慢的风格可能先返回 creation_id，之后用 Get Image 获取。"
+  llm: >-
+    Generates images from an English text prompt with ClipCloud and returns them as files.
+    Small styles take about 1 to 5 minutes, Full HD, 4K and upscaled styles can take 15 minutes or more.
+    If the result says status in_progress or error, call get_image with the creation_id. Never call generate_image
+    again because it was slow or did not finish: that starts and bills a new generation.
+parameters:
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: "Prompt"
+      zh_Hans: "提示词"
+    human_description:
+      en_US: "What should be in the picture. English works best."
+      zh_Hans: "图片中应包含的内容。使用英文效果最好。"
+    llm_description: >-
+      English description of the image: subject, setting, light, composition. Avoid asking for text in the image.
+    form: llm
+  - name: style
+    type: select
+    required: true
+    default: HD-HQ
+    label:
+      en_US: "Style"
+      zh_Hans: "风格"
+    human_description:
+      en_US: "Look, size and list price per image with a ClipCloud key. The exact cost is shown in the result."
+      zh_Hans: "画面风格、尺寸和使用 ClipCloud 密钥时的每张标价。实际费用显示在结果中。"
+    llm_description: >-
+      Style name. HD-HQ (1024x1024) is a good default. photorealistic-1 for photos, anime, aquarelle (watercolor),
+      pixel-art, pop-art, FullHD-HQ-h or FullHD-HQ-v for wide or tall high quality images. lowquality is a cheap draft.
+    form: llm
+    options:
+      - value: lowquality
+        label:
+          en_US: "lowquality, 512x512, $0.0005, draft, fastest and cheapest"
+      - value: standard-512
+        label:
+          en_US: "standard-512, 512x512, $0.0008, basic quality, small"
+      - value: standard
+        label:
+          en_US: "standard, 1024x1024, $0.0018, fast, simple scenes"
+      - value: smallHQ
+        label:
+          en_US: "smallHQ, 512x512, $0.0020, high quality, small"
+      - value: HD-HQ
+        label:
+          en_US: "HD-HQ, 1024x1024, $0.0048, high quality, square, good default"
+      - value: FullHD-HQ-h
+        label:
+          en_US: "FullHD-HQ-h, 1536x1024, $0.0095, best quality, horizontal"
+      - value: FullHD-HQ-v
+        label:
+          en_US: "FullHD-HQ-v, 1024x1536, $0.0085, best quality, vertical"
+      - value: standard-2
+        label:
+          en_US: "standard-2, 1280x832, $0.0043, alternative model, wide"
+      - value: standard-2-FullHD
+        label:
+          en_US: "standard-2-FullHD, 1536x1024, $0.0080, alternative model, wide Full HD"
+      - value: photorealistic-1
+        label:
+          en_US: "photorealistic-1, 1280x1024, $0.0073, realistic photo"
+      - value: photo-horizontal
+        label:
+          en_US: "photo-horizontal, 2560x1408, $0.0085, large wide photo, landscapes"
+      - value: photo-portrait
+        label:
+          en_US: "photo-portrait, 896x1152, $0.0045, portrait photo of a person"
+      - value: anime
+        label:
+          en_US: "anime, 1024x1024, $0.0053, anime"
+      - value: graffiti
+        label:
+          en_US: "graffiti, 1216x832, $0.0020, graffiti on a wall"
+      - value: illustration
+        label:
+          en_US: "illustration, 1024x1024, $0.0018, book illustration"
+      - value: oldphoto
+        label:
+          en_US: "oldphoto, 1024x1024, $0.0058, vintage photo"
+      - value: baroque
+        label:
+          en_US: "baroque, 1024x1024, $0.0040, baroque painting"
+      - value: aquarelle
+        label:
+          en_US: "aquarelle, 1024x1024, $0.0040, watercolor"
+      - value: pixel-art
+        label:
+          en_US: "pixel-art, 1024x1024, $0.0060, pixel art"
+      - value: pop-art
+        label:
+          en_US: "pop-art, 1024x1024, $0.0048, pop art poster"
+      - value: pop-art-512
+        label:
+          en_US: "pop-art-512, 512x512, $0.0035, pop art, small"
+      - value: neon-lines
+        label:
+          en_US: "neon-lines, 1152x896, $0.0040, neon line art on black"
+      - value: neon-noir
+        label:
+          en_US: "neon-noir, 1024x1024, $0.0018, dark scenes lit by neon"
+      - value: tilt-shift
+        label:
+          en_US: "tilt-shift, 1024x1024, $0.0060, miniature effect, best from above"
+      - value: HQ-768-512-h
+        label:
+          en_US: "HQ-768-512-h, 768x512, $0.0023, high quality, horizontal"
+      - value: HQ-832-448-h
+        label:
+          en_US: "HQ-832-448-h, 832x448, $0.0023, high quality, horizontal"
+      - value: HQ-832-640-h
+        label:
+          en_US: "HQ-832-640-h, 832x640, $0.0025, high quality, horizontal"
+      - value: HQ-1024-640-h
+        label:
+          en_US: "HQ-1024-640-h, 1024x640, $0.0028, high quality, horizontal"
+      - value: HQ-1200-640-h
+        label:
+          en_US: "HQ-1200-640-h, 1216x640, $0.0038, high quality, horizontal"
+      - value: HQ-1280-720-h
+        label:
+          en_US: "HQ-1280-720-h, 1280x768, $0.0048, high quality, horizontal"
+      - value: HQ-1920-1024-h
+        label:
+          en_US: "HQ-1920-1024-h, 1920x1024, $0.0158, high quality, horizontal, upscaled, slow"
+      - value: HQ-4K-h
+        label:
+          en_US: "HQ-4K-h, 3840x2048, $0.0145, 4K horizontal, upscaled, slow"
+      - value: HQ-512-768-v
+        label:
+          en_US: "HQ-512-768-v, 512x768, $0.0023, high quality, vertical"
+      - value: HQ-640-1024-v
+        label:
+          en_US: "HQ-640-1024-v, 640x1024, $0.0028, high quality, vertical"
+      - value: HQ-1024-1920-v
+        label:
+          en_US: "HQ-1024-1920-v, 1024x1920, $0.0125, high quality, vertical, upscaled, slow"
+  - name: count
+    type: number
+    required: false
+    default: 1
+    min: 1
+    max: 10
+    label:
+      en_US: "Number of images"
+      zh_Hans: "图片数量"
+    human_description:
+      en_US: "From 1 to 10. Each image is billed."
+      zh_Hans: "1 到 10 张，每张单独计费。"
+    llm_description: Number of images, 1 unless the user asks for more (at most 10).
+    form: llm
+  - name: negative_prompt
+    type: string
+    required: false
+    label:
+      en_US: "Negative prompt"
+      zh_Hans: "反向提示词"
+    human_description:
+      en_US: "What to avoid, for example \"text, watermark, blurry\"."
+      zh_Hans: "需要避免的内容，例如 \"text, watermark, blurry\"。"
+    llm_description: Things to keep out of the image, for example "text, watermark, blurry". Optional.
+    form: llm
+  - name: wait_seconds
+    type: number
+    required: false
+    default: 240
+    min: 0
+    max: 240
+    label:
+      en_US: "Wait (seconds)"
+      zh_Hans: "等待时间（秒）"
+    human_description:
+      en_US: "How long this call waits for the images (default 240, at most 240). If they are not ready by then, it returns the creation_id and status in_progress; then use Get Image."
+      zh_Hans: "本次调用等待图片的时间（默认 240 秒，最多 240 秒）。超时未完成时返回 creation_id 和状态 in_progress，之后请使用 Get Image。"
+    llm_description: Leave empty to use the default.
+    form: llm
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: succeeded, in_progress (still running, use Get Image), failed (no image, nothing billed) or error (could not finish waiting; the generation may still finish, use Get Image)
+    creation_id:
+      type: string
+      description: id of the generation, for Get Image
+    message:
+      type: string
+      description: cost, filter notes, or the reason of a failure
+extra:
+  python:
+    source: tools/generate_image.py

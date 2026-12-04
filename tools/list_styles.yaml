@@ -1,0 +1,15 @@
+identity:
+  name: list_styles
+  author: alexmrgit
+  label:
+    en_US: "List Styles"
+    zh_Hans: "风格列表"
+description:
+  human:
+    en_US: "All 35 styles with size and price per image."
+    zh_Hans: "全部 35 种风格及其尺寸和每张价格。"
+  llm: Lists the ClipCloud image styles with size and price per image. Free.
+parameters: []
+extra:
+  python:
+    source: tools/list_styles.py

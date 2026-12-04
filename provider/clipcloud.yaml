@@ -1,0 +1,78 @@
+identity:
+  author: alexmrgit
+  name: clipcloud
+  label:
+    en_US: ClipCloud
+    zh_Hans: ClipCloud
+  description:
+    en_US: Text to image in 35 ready-made styles. 25 free images a day per API key.
+    zh_Hans: 文字生成图片，35 种现成风格。每个 API 密钥每天 25 张免费图片。
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+    - image
+    - design
+credentials_for_provider:
+  route:
+    type: select
+    required: true
+    default: direct
+    label:
+      en_US: How you pay
+      zh_Hans: 付费方式
+    help:
+      en_US: "ClipCloud API key (starts with clip-, 25 free images a day), your api.market key, or your Apify API token."
+      zh_Hans: "ClipCloud API 密钥（以 clip- 开头，每天 25 张免费图片）、api.market 密钥或 Apify API 令牌。"
+    options:
+      - value: direct
+        label:
+          en_US: ClipCloud API key (direct)
+          zh_Hans: ClipCloud API 密钥（直连）
+      - value: api_market
+        label:
+          en_US: api.market key
+          zh_Hans: api.market 密钥
+      - value: apify
+        label:
+          en_US: Apify API token
+          zh_Hans: Apify API 令牌
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key or token
+      zh_Hans: API 密钥或令牌
+    placeholder:
+      en_US: clip-... (or your api.market key, or Apify token)
+      zh_Hans: clip-...（或 api.market 密钥、Apify 令牌）
+    help:
+      en_US: Get a free ClipCloud key in the web panel or in the Telegram bot @clipcloudbot.
+      zh_Hans: 在网页面板或 Telegram 机器人 @clipcloudbot 中免费获取 ClipCloud 密钥。
+    url: https://clipcloud.cliplabs.top/panel/
+  base_url:
+    type: select
+    required: false
+    default: https://clipcloud.clipai.pro
+    label:
+      en_US: ClipCloud address (direct only)
+      zh_Hans: ClipCloud 地址（仅直连）
+    help:
+      en_US: Keep the main address. Pick the mirror only if your network cannot reach the main one.
+      zh_Hans: 保持主地址即可。仅当网络无法访问主地址时选择镜像。
+    options:
+      - value: https://clipcloud.clipai.pro
+        label:
+          en_US: Main (clipcloud.clipai.pro)
+          zh_Hans: 主地址（clipcloud.clipai.pro）
+      - value: https://clipcloud-rumirror.clipai.pro
+        label:
+          en_US: Mirror (clipcloud-rumirror.clipai.pro)
+          zh_Hans: 镜像（clipcloud-rumirror.clipai.pro）
+tools:
+  - tools/generate_image.yaml
+  - tools/get_image.yaml
+  - tools/list_styles.yaml
+  - tools/check_balance.yaml
+extra:
+  python:
+    source: provider/clipcloud.py
